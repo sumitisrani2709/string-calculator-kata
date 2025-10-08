@@ -27,5 +27,13 @@ RSpec.describe StringCalculator do
     it 'supports custom single-character delimiter specified in the format //<delimiter>\\n' do
       expect(StringCalculator.add("//;\n1;2")).to eq(3)
     end
+
+    it 'raises an exception when a negative number is passed' do
+      expect { StringCalculator.add('1,-2,3') }.to raise_error('negative numbers not allowed: -2')
+    end
+
+    it 'raises an exception listing all negative numbers if multiple are passed' do
+      expect { StringCalculator.add('1,-2,-4,5') }.to raise_error('negative numbers not allowed: -2, -4')
+    end
   end
 end
