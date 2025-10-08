@@ -18,6 +18,6 @@ class StringCalculator
 
     raise "negative numbers not allowed: #{negative_numbers.join(', ')}" unless negative_numbers.empty?
 
-    number_list.sum
+    number_list.reject { |n| n > 1000 }.sum
   end
 end
