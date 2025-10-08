@@ -35,5 +35,10 @@ RSpec.describe StringCalculator do
     it 'raises an exception listing all negative numbers if multiple are passed' do
       expect { StringCalculator.add('1,-2,-4,5') }.to raise_error('negative numbers not allowed: -2, -4')
     end
+
+    it 'ignores numbers greater than 1000' do
+      expect(StringCalculator.add('2,1001')).to eq(2)
+      expect(StringCalculator.add('1000,1')).to eq(1001)
+    end
   end
 end
