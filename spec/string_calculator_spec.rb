@@ -39,6 +39,19 @@ RSpec.describe StringCalculator do
     it 'ignores numbers greater than 1000' do
       expect(StringCalculator.add('2,1001')).to eq(2)
       expect(StringCalculator.add('1000,1')).to eq(1001)
+      expect(StringCalculator.add('1000,1001,1,2,3')).to eq(1006)
+    end
+
+    it 'supports custom single-character delimiters of any length like //[***]\\n1***2***3' do
+      expect(StringCalculator.add("//[***]\n1***2***3")).to eq(6)
+    end
+
+    it 'supports multiple single-character delimiters like //[*][%]\\n1*2%3' do
+      expect(StringCalculator.add("//[*][%]\n1*2%3")).to eq(6)
+    end
+
+    it 'supports multiple multi-character delimiters like //[***][%%]\\n1***2%%3' do
+      expect(StringCalculator.add("//[***][%%]\n1***2%%3")).to eq(6)
     end
   end
 end
